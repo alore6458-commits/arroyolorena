@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recursos interactivos | Lorena Arroyo</title>
+  <meta name="description" content="Quiz de gramática en inglés y herramientas digitales que uso para enseñar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor barra">
+      <a class="marca" href="index.html">Lorena Arroyo <span>Docente de inglés y TIC</span></a>
+      <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu-principal">Menú</button>
+      <nav id="menu-principal" class="menu" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="propuestas.html">Propuestas</a></li>
+          <li><a href="recursos.html" aria-current="page">Recursos</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor">
+    <div class="titulo-pagina titulo-coral">
+      <h1>Recursos interactivos</h1>
+      <p>Un quiz para practicar tiempos verbales y las herramientas digitales que uso en mis clases.</p>
+    </div>
+
+    <div class="dos-columnas">
+      <section aria-labelledby="titulo-quiz">
+        <h2 id="titulo-quiz">Quiz: elegí el tiempo verbal correcto</h2>
+        <p>Respondé las 5 preguntas y revisá tu resultado. Podés intentarlo de nuevo las veces que quieras.</p>
+        <div class="quiz">
+          <!-- El quiz se arma con JavaScript (js/quiz.js) -->
+          <div id="quiz"></div>
+          <p id="aviso-quiz" class="aviso" role="alert"></p>
+          <div class="botones">
+            <button id="btn-revisar" class="boton boton-oscuro" type="button">Revisar respuestas</button>
+            <button id="btn-reiniciar" class="boton boton-principal" type="button">Intentar de nuevo</button>
+          </div>
+          <p id="resultado" class="resultado" aria-live="polite"></p>
+        </div>
+        <noscript><p class="aviso">Para usar el quiz necesitás activar JavaScript en tu navegador.</p></noscript>
+      </section>
+
+      <aside class="lateral" aria-labelledby="titulo-herramientas">
+        <h2 id="titulo-herramientas">Herramientas que uso</h2>
+        <ul>
+          <li><strong>Wordwall:</strong> actividades de vocabulario y repaso.</li>
+          <li><strong>Padlet:</strong> murales colaborativos y juegos Arcade.</li>
+          <li><strong>Genially:</strong> presentaciones interactivas.</li>
+          <li><strong>Kahoot:</strong> cuestionarios en vivo.</li>
+          <li><strong>Educaplay:</strong> crucigramas y pasapalabras.</li>
+          <li><strong>Canva:</strong> material visual y videos cortos.</li>
+          <li><strong>Y Otras más</strong></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>&copy; 2026 Lorena Arroyo. Todos los derechos reservados.</p>
+      <p>Sitio realizado para la catedra de Integración de las TIC en la Enseñanza, IES N.º 6.</p>
+    </div>
+  </footer>
+
+  <script src="js/menu.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>

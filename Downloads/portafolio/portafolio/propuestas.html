@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Propuestas didácticas | Lorena Arroyo</title>
+  <meta name="description" content="Secuencias didácticas de inglés con juegos, canciones y herramientas digitales.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor barra">
+      <a class="marca" href="index.html">Lorena Arroyo <span>Docente de inglés y TIC</span></a>
+      <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu-principal">Menú</button>
+      <nav id="menu-principal" class="menu" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="propuestas.html" aria-current="page">Propuestas</a></li>
+          <li><a href="recursos.html">Recursos</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor">
+    <div class="titulo-pagina">
+      <h1>Propuestas didácticas</h1>
+      <p>Secuencias de clase que diseñé para enseñar inglés. Cada una indica el año, la duración y la herramienta que usa.</p>
+    </div>
+
+    <section aria-label="Listado de propuestas">
+      <div class="filtros" role="group" aria-label="Filtrar por tipo de propuesta">
+        <button class="filtro" type="button" data-filtro="todos" aria-pressed="true">Todas</button>
+        <button class="filtro" type="button" data-filtro="juego" aria-pressed="false">Con juegos</button>
+        <button class="filtro" type="button" data-filtro="cancion" aria-pressed="false">Con canciones</button>
+      </div>
+      <p id="conteo" aria-live="polite">Mostrando 4 propuestas.</p>
+
+      <!-- EDITAR: revisá cada descripción y completala con tus datos reales -->
+      <article class="propuesta" data-tipo="juego">
+        <dl class="datos">
+          <dt>Año</dt><dd>4.º año</dd>
+          <dt>Duración</dt><dd>80 minutos</dd>
+          <dt>Herramienta</dt><dd>Juego proyectado "Continuous Arcade"</dd>
+        </dl>
+        <div>
+          <h3>Present Continuous</h3>
+          <p>Los estudiantes practican las acciones que ocurren en el momento a través de un juego que se proyecta en el aula y se resuelve en equipos.</p>
+          <span class="etiqueta">Juego</span>
+        </div>
+      </article>
+
+      <article class="propuesta" data-tipo="juego">
+        <dl class="datos">
+          <dt>Año</dt><dd>5.º año</dd>
+          <dt>Duración</dt><dd>80 minutos</dd>
+          <dt>Herramienta</dt><dd>Juego "Past Perfect Arcade"</dd>
+        </dl>
+        <div>
+          <h3>Past Perfect</h3>
+          <p>Un juego de gemas y cofres donde cada acierto con el pasado perfecto suma puntos. La gramática se practica jugando.</p>
+          <span class="etiqueta">Juego</span>
+        </div>
+      </article>
+
+      <article class="propuesta" data-tipo="juego cancion">
+        <dl class="datos">
+          <dt>Año</dt><dd>2.º año</dd>
+          <dt>Duración</dt><dd>80 minutos</dd>
+          <dt>Herramienta</dt><dd>Wordwall y actividades en el aula</dd>
+        </dl>
+        <div>
+          <h3>Halloween vocabulary</h3>
+          <p>Secuencia de vocabulario que combina una canción, cubos, Wordwall, un laberinto, rayuela y memotest.</p>
+          <span class="etiqueta">Canción</span> <span class="etiqueta">Juego</span>
+        </div>
+      </article>
+
+      <article class="propuesta" data-tipo="cancion">
+        <dl class="datos">
+          <dt>Contexto</dt><dd>Residencia docente</dd>
+          <dt>Herramienta</dt><dd>Canción "Things I’ve Done Today"</dd>
+        </dl>
+        <div>
+          <h3>Present Perfect</h3>
+          <p>Los estudiantes descubren el uso del presente perfecto a partir de una canción y luego lo aplican contando lo que hicieron en el día.</p>
+          <span class="etiqueta">Canción</span>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>&copy; 2026 Lorena Arroyo. Todos los derechos reservados.</p>
+      <p>Sitio realizado para la catedra de  Integración de las TIC en la Enseñanza, IES N.º 6.</p>
+    </div>
+  </footer>
+
+  <script src="js/menu.js"></script>
+  <script src="js/filtro.js"></script>
+</body>
+</html>

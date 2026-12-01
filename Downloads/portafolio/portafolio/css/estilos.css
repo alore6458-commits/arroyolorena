@@ -1,0 +1,742 @@
+/* ==========================================================
+   Portafolio docente digital - Lorena Arroyo
+   Hoja de estilos única para las 4 páginas
+   Idea de diseño: cuaderno escolar + pizarra + marcadores de colores
+   ========================================================== */
+
+/* ---------- 1. Variables ---------- */
+:root {
+  --pizarra: #1f4d43;
+  --tiza: #f7f9f2;
+  --papel: #f1f7ff;
+  --cuadro: #dde8f7;
+  --tinta: #17243b;
+  --coral: #ff5e5b;
+  --sol: #ffd23f;
+  --menta: #8ce5b8;
+  --celeste: #4cc9f0;
+  --violeta: #5b3fd6;
+  --rosa: #ff9ec4;
+  --azul: #2456c9;
+  --borde: #c8d3e4;
+  --error: #b3261e;
+  --ok: #1f7a4d;
+  --sombra: 5px 5px 0 var(--tinta);
+  --fuente-titulos: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --fuente-texto: "Lexend", "Segoe UI", system-ui, sans-serif;
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 6rem;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente-texto);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--tinta);
+  background-color: var(--papel);
+  /* Fondo de hoja cuadriculada */
+  background-image:
+    linear-gradient(var(--cuadro) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cuadro) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fuente-titulos);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.75rem;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  line-height: 1.02;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+}
+
+h3 {
+  font-size: 1.35rem;
+}
+
+p {
+  margin: 0 0 1rem;
+  max-width: 65ch;
+}
+
+a {
+  color: var(--azul);
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--violeta);
+  outline-offset: 3px;
+}
+
+.contenedor {
+  width: min(100% - 2rem, 68rem);
+  margin-inline: auto;
+}
+
+.saltar {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--sol);
+  color: var(--tinta);
+  padding: 0.5rem 1rem;
+  z-index: 20;
+}
+
+.saltar:focus {
+  left: 0;
+}
+
+/* ---------- 3. Cabecera y navegación ---------- */
+.cabecera {
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding-bottom: 6px;
+}
+
+/* Franja de colores en el borde inferior */
+.cabecera::after,
+.pie::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--coral) 0 20%, var(--sol) 20% 40%, var(--menta) 40% 60%, var(--celeste) 60% 80%, var(--violeta) 80% 100%);
+}
+
+.cabecera::after {
+  bottom: 0;
+}
+
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-block: 0.75rem;
+}
+
+.marca {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.75rem;
+  align-items: center;
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--tinta);
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+.marca::before {
+  content: "Aa";
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  background: var(--coral);
+  border: 3px solid var(--tinta);
+  border-radius: 0.7rem;
+  box-shadow: 3px 3px 0 var(--tinta);
+  transform: rotate(-6deg);
+  font-size: 1.15rem;
+}
+
+.marca span {
+  font-family: var(--fuente-texto);
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+
+.menu-boton {
+  display: none;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  background: var(--tinta);
+  color: #fff;
+  border: 0;
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0.35rem;
+}
+
+.menu a {
+  display: block;
+  padding: 0.45rem 1rem;
+  color: var(--tinta);
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 2rem;
+  border: 2px solid transparent;
+}
+
+.menu a:hover {
+  background: #e6f6fd;
+  border-color: var(--celeste);
+}
+
+.menu a[aria-current="page"] {
+  font-weight: 700;
+  background: var(--sol);
+  border-color: var(--tinta);
+}
+
+/* En celular: el menú se oculta y se abre con el botón (solo si hay JavaScript) */
+@media (max-width: 47.99rem) {
+  .js .menu-boton {
+    display: block;
+  }
+
+  .js .menu {
+    display: none;
+    flex-basis: 100%;
+  }
+
+  .js .menu.abierto {
+    display: block;
+  }
+
+  .menu ul {
+    flex-direction: column;
+  }
+}
+
+/* ---------- 4. Pizarra (portada) ---------- */
+.pizarra {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1fr;
+  align-items: center;
+  background: var(--pizarra);
+  color: var(--tiza);
+  border: 12px solid #9a7449;
+  border-radius: 8px;
+  padding: clamp(1.75rem, 5vw, 3.5rem);
+  margin-block: 2rem;
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.4), 8px 8px 0 var(--tinta);
+}
+
+@media (min-width: 52rem) {
+  .pizarra {
+    grid-template-columns: 1.2fr 1fr;
+  }
+}
+
+.pizarra p {
+  font-size: 1.2rem;
+  max-width: 42ch;
+}
+
+/* Palabras tipo sticker */
+.palabras {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.palabras li {
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 3vw, 1.9rem);
+  color: var(--tinta);
+  padding: 0.5rem 1.2rem;
+  border: 3px solid var(--tinta);
+  border-radius: 0.8rem;
+  box-shadow: 4px 4px 0 var(--tinta);
+  transform: rotate(var(--giro));
+  animation: aparecer 0.5s backwards;
+}
+
+.palabras li:nth-child(1) { background: var(--sol); --giro: -6deg; animation-delay: 0.1s; }
+.palabras li:nth-child(2) { background: var(--coral); --giro: 4deg; animation-delay: 0.2s; }
+.palabras li:nth-child(3) { background: var(--celeste); --giro: -3deg; animation-delay: 0.3s; }
+.palabras li:nth-child(4) { background: var(--menta); --giro: 6deg; animation-delay: 0.4s; }
+.palabras li:nth-child(5) { background: var(--rosa); --giro: -5deg; animation-delay: 0.5s; }
+.palabras li:nth-child(6) { background: #fff; --giro: 3deg; animation-delay: 0.6s; }
+
+@keyframes aparecer {
+  from {
+    transform: scale(0.4) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+/* ---------- 5. Botones ---------- */
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+}
+
+.boton {
+  display: inline-block;
+  font: inherit;
+  font-weight: 700;
+  padding: 0.7rem 1.4rem;
+  border: 3px solid var(--tinta);
+  border-radius: 0.6rem;
+  box-shadow: 4px 4px 0 var(--tinta);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.boton:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--tinta);
+}
+
+.boton-principal {
+  background: var(--sol);
+  color: var(--tinta);
+}
+
+.boton-borde {
+  background: var(--tiza);
+  color: var(--tinta);
+}
+
+.boton-oscuro {
+  background: var(--tinta);
+  color: #fff;
+  border-color: var(--tinta);
+  box-shadow: 4px 4px 0 var(--coral);
+}
+
+.boton-oscuro:hover {
+  box-shadow: 2px 2px 0 var(--coral);
+}
+
+/* ---------- 6. Secciones generales ---------- */
+.seccion {
+  padding-block: 2.5rem;
+}
+
+/* El título de cada sección va "subrayado con resaltador" */
+.seccion h2,
+.contenedor h2 {
+  width: fit-content;
+  background: linear-gradient(transparent 58%, var(--sol) 58%);
+}
+
+.lateral h2 {
+  background: none;
+}
+
+.titulo-pagina {
+  margin-block: 2rem 1.5rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: var(--celeste);
+  border: 3px solid var(--tinta);
+  border-radius: 0.8rem;
+  box-shadow: 8px 8px 0 var(--tinta);
+}
+
+.titulo-pagina h1 {
+  margin-bottom: 0.5rem;
+}
+
+.titulo-pagina p {
+  margin-bottom: 0;
+  font-size: 1.15rem;
+}
+
+.titulo-coral {
+  background: var(--coral);
+}
+
+.titulo-violeta {
+  background: var(--violeta);
+  color: #fff;
+}
+
+.dos-columnas {
+  display: grid;
+  gap: 2.5rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 52rem) {
+  .dos-columnas {
+    grid-template-columns: 1.6fr 1fr;
+    align-items: start;
+  }
+}
+
+/* Panel lateral: nota adhesiva */
+.lateral {
+  background: var(--sol);
+  border: 3px solid var(--tinta);
+  border-radius: 0.5rem;
+  box-shadow: var(--sombra);
+  padding: 1.5rem;
+  transform: rotate(1.2deg);
+}
+
+.lateral ul {
+  padding-left: 1.1rem;
+  margin: 0;
+}
+
+.lateral li + li {
+  margin-top: 0.4rem;
+}
+
+/* Lista de áreas de trabajo (portada) */
+.areas {
+  display: grid;
+  gap: 1.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  margin: 1.25rem 0 0;
+}
+
+.areas > div {
+  border: 3px solid var(--tinta);
+  border-radius: 0.8rem;
+  box-shadow: var(--sombra);
+  padding: 1.5rem;
+}
+
+.areas > div:nth-child(1) { background: var(--celeste); }
+.areas > div:nth-child(2) { background: var(--menta); }
+.areas > div:nth-child(3) { background: var(--rosa); }
+
+.areas dt {
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: 1.35rem;
+  margin-bottom: 0.4rem;
+}
+
+.areas dt span {
+  display: block;
+  font-size: 2.2rem;
+  line-height: 1.2;
+}
+
+.areas dd {
+  margin: 0;
+}
+
+/* ---------- 7. Propuestas didácticas ---------- */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-block: 1rem 0.75rem;
+}
+
+.filtro {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.45rem 1.1rem;
+  background: #fff;
+  border: 3px solid var(--tinta);
+  border-radius: 2rem;
+  cursor: pointer;
+}
+
+.filtro:hover {
+  background: var(--sol);
+}
+
+.filtro[aria-pressed="true"] {
+  background: var(--tinta);
+  color: #fff;
+}
+
+.propuesta {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin-block: 1.75rem;
+  background: #fff;
+  border: 3px solid var(--tinta);
+  border-radius: 0.8rem;
+  box-shadow: 6px 6px 0 var(--tinta);
+  overflow: hidden;
+}
+
+.propuesta[hidden] {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .propuesta {
+    grid-template-columns: 14rem 1fr;
+  }
+}
+
+.propuesta:nth-of-type(4n + 1) .datos { background: var(--celeste); }
+.propuesta:nth-of-type(4n + 2) .datos { background: var(--sol); }
+.propuesta:nth-of-type(4n + 3) .datos { background: var(--rosa); }
+.propuesta:nth-of-type(4n + 4) .datos { background: var(--menta); }
+
+.datos {
+  margin: 0;
+  padding: 1.25rem;
+  font-size: 0.95rem;
+  border-bottom: 3px solid var(--tinta);
+}
+
+@media (min-width: 48rem) {
+  .datos {
+    border-bottom: 0;
+    border-right: 3px solid var(--tinta);
+  }
+}
+
+.datos dt {
+  font-weight: 700;
+}
+
+.datos dd {
+  margin: 0 0 0.6rem;
+}
+
+.propuesta > div {
+  padding: 1.25rem 1.5rem;
+}
+
+.etiqueta {
+  display: inline-block;
+  background: var(--tinta);
+  color: #fff;
+  padding: 0.15rem 0.7rem;
+  border-radius: 2rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* ---------- 8. Quiz interactivo ---------- */
+.quiz {
+  background: #fff;
+  border: 3px solid var(--tinta);
+  border-radius: 0.8rem;
+  box-shadow: 8px 8px 0 var(--coral);
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.pregunta {
+  border: 0;
+  border-bottom: 2px dashed var(--borde);
+  margin: 0 0 1.25rem;
+  padding: 0 0 1rem;
+}
+
+.pregunta legend {
+  font-weight: 700;
+  padding: 0;
+  margin-bottom: 0.5rem;
+}
+
+.opcion {
+  display: block;
+  padding: 0.45rem 0.7rem;
+  margin-bottom: 0.25rem;
+  border: 2px solid transparent;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.opcion:hover {
+  background: #fff4c2;
+}
+
+.opcion:has(input:checked) {
+  background: #e6f6fd;
+  border-color: var(--celeste);
+}
+
+.opcion input {
+  margin-right: 0.5rem;
+  accent-color: var(--violeta);
+}
+
+.retro {
+  margin: 0.5rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.retro.correcta {
+  color: var(--ok);
+}
+
+.retro.incorrecta {
+  color: var(--error);
+}
+
+.resultado {
+  font-family: var(--fuente-titulos);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 1rem 0 0;
+}
+
+.aviso {
+  color: var(--error);
+  font-weight: 500;
+}
+
+/* ---------- 9. Formulario de contacto ---------- */
+.formulario {
+  background: #fff;
+  border: 3px solid var(--tinta);
+  border-radius: 0.8rem;
+  box-shadow: 8px 8px 0 var(--violeta);
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.formulario fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.formulario legend {
+  font-family: var(--fuente-titulos);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.campo {
+  margin-bottom: 1.25rem;
+}
+
+.campo label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  font: inherit;
+  padding: 0.65rem 0.8rem;
+  border: 3px solid var(--tinta);
+  border-radius: 0.5rem;
+  background: #fff;
+  color: var(--tinta);
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  background: #fffbe6;
+  outline: 3px solid var(--violeta);
+  outline-offset: 2px;
+}
+
+.campo textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.campo [aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.error {
+  display: block;
+  min-height: 1.4rem;
+  color: var(--error);
+  font-size: 0.92rem;
+  font-weight: 500;
+  margin-top: 0.25rem;
+}
+
+.contador {
+  font-size: 0.88rem;
+  text-align: right;
+  margin: 0.25rem 0 0;
+  max-width: none;
+}
+
+.exito {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border: 3px solid var(--tinta);
+  border-radius: 0.5rem;
+  background: var(--menta);
+  font-weight: 500;
+}
+
+.exito[hidden] {
+  display: none;
+}
+
+/* ---------- 10. Pie de página ---------- */
+.pie {
+  position: relative;
+  background: var(--tinta);
+  color: #fff;
+  margin-top: 4rem;
+  padding-block: 2.25rem 2rem;
+  font-size: 0.95rem;
+}
+
+.pie::before {
+  top: 0;
+}
+
+.pie p {
+  margin: 0 0 0.4rem;
+}
+
+.pie a {
+  color: var(--sol);
+}
+
+/* ---------- 11. Accesibilidad ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
